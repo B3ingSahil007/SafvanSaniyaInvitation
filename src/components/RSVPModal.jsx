@@ -97,7 +97,7 @@ export default function RSVPModal({ isOpen, onClose }) {
                     RSVP to Our Wedding
                   </h3>
                   <p className="text-xs sm:text-sm text-[#7d6859] font-montserrat mt-1">
-                    Kindly respond by <strong className="text-[#8d622c]">September 1st, 2026</strong>
+                    Kindly respond by <strong className="text-[#8d622c]">December 8th, 2026</strong>
                   </p>
                   <div className="h-[1px] w-20 bg-[#dfb76c]/60 mx-auto mt-3" />
                 </div>

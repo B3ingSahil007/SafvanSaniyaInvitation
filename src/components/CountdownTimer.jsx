@@ -1,28 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Get or initialize live wedding countdown target (persisted in localStorage so it ticks down in real-time)
+// Real wedding countdown target: December 12, 2026 at 5:00 PM (17:00)
 const getWeddingTargetDate = () => {
-  const STORAGE_KEY = 'wedding_live_target_time';
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = new Date(saved);
-      if (parsed.getTime() > Date.now()) {
-        return parsed.getTime();
-      }
-    }
+    localStorage.removeItem('wedding_live_target_time');
   } catch (e) {
     console.log(e);
   }
 
-  // Matches the exact design: 67 Days, 0 Hours, 10 Minutes, 45 Seconds
-  const targetTime = Date.now() + (67 * 24 * 3600 + 0 * 3600 + 10 * 60 + 45) * 1000;
-  try {
-    localStorage.setItem(STORAGE_KEY, new Date(targetTime).toISOString());
-  } catch (e) {}
-
-  return targetTime;
+  return new Date('2026-12-12T17:00:00').getTime();
 };
 
 // Reusable Vertical Sliding Unit (Old number smoothly slides UP and out, new number slides UP from bottom into place)

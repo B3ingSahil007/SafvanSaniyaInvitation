@@ -7,7 +7,7 @@ export default function CoupleSection({ coupleRef, onReplayEnvelope }) {
   const handleShare = async () => {
     const shareData = {
       title: 'Wedding Invitation | Safvan & Saniya',
-      text: 'You are cordially invited to celebrate the wedding of Safvan & Saniya on September 27, 2026!',
+      text: 'You are cordially invited to celebrate the wedding of Safvan & Saniya on December 12, 2026!',
       url: window.location.href,
     };
 
@@ -34,8 +34,8 @@ BEGIN:VEVENT
 SUMMARY:Wedding of Safvan & Saniya
 DESCRIPTION:Join us in celebrating the wedding celebration of Safvan & Saniya. Two Souls, One Destiny.
 LOCATION:Islamic Center of Melville, 118 Old East Neck Road, Melville, NY 11747
-DTSTART:20260927T210000Z
-DTEND:20260928T030000Z
+DTSTART:20261212T170000
+DTEND:20261212T230000
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR`;

@@ -33,7 +33,7 @@ export default function ArchHeroSection({ onScrollDown }) {
               Wedding Day
             </h2>
             <p className="font-cormorant text-2xl sm:text-3xl text-[#816330] font-normal tracking-widest mt-1 drop-shadow-[0_1px_2px_rgba(255,255,255,0.75)]">
-              27.09.26
+              12.12.26
             </p>
           </div>
 
