@@ -4,8 +4,8 @@ import confetti from 'canvas-confetti';
 import { weddingAudio } from '../utils/audioPlayer';
 
 export default function EnvelopeOpening({ onOpened }) {
-  // 'idle' (showing startingcard.png) -> 'video' (playing cardopen.mp4)
-  const [stage, setStage] = useState('idle');
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [videoStarted, setVideoStarted] = useState(false);
   const videoRef = useRef(null);
   const hasTriggeredOpen = useRef(false);
 
@@ -18,7 +18,8 @@ export default function EnvelopeOpening({ onOpened }) {
   };
 
   const handleStartOpen = () => {
-    if (stage !== 'idle') return;
+    if (isPlaying) return;
+    setIsPlaying(true);
 
     // Start audio
     try {
@@ -37,17 +38,17 @@ export default function EnvelopeOpening({ onOpened }) {
       shapes: ['circle'],
     });
 
-    // Directly switch to cardopen video
-    setStage('video');
-
-    setTimeout(() => {
-      if (videoRef.current) {
-        videoRef.current.currentTime = 0;
-        videoRef.current.play().catch((err) => {
+    // Start video playback immediately in direct response to user gesture
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
           console.log('Video play error:', err);
+          triggerOpen();
         });
       }
-    }, 50);
+    }
   };
 
   const handleTimeUpdate = () => {
@@ -55,8 +56,12 @@ export default function EnvelopeOpening({ onOpened }) {
     const { currentTime, duration } = videoRef.current;
     if (!duration || isNaN(duration)) return;
 
-    // Transition directly to the main scrollable card as video reaches completion
-    if (duration - currentTime <= 0.3) {
+    if (currentTime > 0.05 && !videoStarted) {
+      setVideoStarted(true);
+    }
+
+    // Transition directly to the main card as video reaches completion
+    if (duration - currentTime <= 0.15) {
       triggerOpen();
     }
   };
@@ -79,34 +84,24 @@ export default function EnvelopeOpening({ onOpened }) {
       {/* Main Container - Full height from top to bottom */}
       <div
         className="relative w-full max-w-[430px] h-[100dvh] h-screen shadow-[0_25px_65px_rgba(0,0,0,0.75)] overflow-hidden cursor-pointer group"
-        onClick={stage === 'idle' ? handleStartOpen : undefined}
+        onClick={!isPlaying ? handleStartOpen : undefined}
       >
-        {/* 1. STARTING CARD: Clean startingcard.png without any extra overlay text */}
-        {stage === 'idle' && (
-          <div className="relative w-full h-full">
-            <img
-              src="/startingcard.png"
-              alt="Starting Card"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
-            />
-          </div>
-        )}
+        {/* Preloaded Video: Always mounted in DOM for zero-latency start */}
+        <div className="relative w-full h-full bg-[#201a17] overflow-hidden">
+          <video
+            ref={videoRef}
+            src="/cardopen.mp4"
+            playsInline
+            preload="auto"
+            muted={false}
+            onPlaying={() => setVideoStarted(true)}
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={handleVideoEnded}
+            className="w-full h-full object-cover"
+          />
 
-        {/* 2. DIRECT VIDEO PLAYBACK: public/cardopen.mp4 */}
-        {stage === 'video' && (
-          <div className="relative w-full h-full bg-[#fbf7ee] overflow-hidden">
-            <video
-              ref={videoRef}
-              src="/cardopen.mp4"
-              playsInline
-              autoPlay
-              muted={false}
-              onTimeUpdate={handleTimeUpdate}
-              onEnded={handleVideoEnded}
-              className="w-full h-full object-cover"
-            />
-
-            {/* Skip Option */}
+          {/* Skip Option */}
+          {isPlaying && (
             <button
               onClick={handleSkip}
               className="absolute top-4 right-4 z-20 flex items-center gap-1 px-3 py-1.5 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white/90 text-xs font-montserrat transition-all cursor-pointer shadow-lg"
@@ -114,6 +109,17 @@ export default function EnvelopeOpening({ onOpened }) {
               <span>Skip</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
+          )}
+        </div>
+
+        {/* 1. STARTING CARD: Remains on top until video actually starts playing, eliminating any white screen flicker */}
+        {!videoStarted && (
+          <div className="absolute inset-0 z-10 pointer-events-none">
+            <img
+              src="/startingcard.png"
+              alt="Starting Card"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+            />
           </div>
         )}
       </div>
