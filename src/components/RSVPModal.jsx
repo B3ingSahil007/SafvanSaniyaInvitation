@@ -91,7 +91,7 @@ export default function RSVPModal({ isOpen, onClose }) {
                 {/* Modal Title & Couple Monogram */}
                 <div className="text-center mb-6 pt-1">
                   <span className="font-great-vibes text-3xl sm:text-4xl text-[#9c753e]">
-                    R & Z
+                    S & S
                   </span>
                   <h3 className="font-cormorant text-2xl sm:text-3xl font-medium text-[#3b2d24] mt-1">
                     RSVP to Our Wedding
@@ -252,7 +252,7 @@ export default function RSVPModal({ isOpen, onClose }) {
                   {/* Dua / Wishes Message */}
                   <div>
                     <label className="block text-[#4e3a2d] font-medium mb-1">
-                      A Warm Dua or Message for Zohan & Rose
+                      A Warm Dua or Message for Safvan & Saniya
                     </label>
                     <textarea
                       rows={2}

@@ -6,8 +6,8 @@ export default function CoupleSection({ coupleRef, onReplayEnvelope }) {
 
   const handleShare = async () => {
     const shareData = {
-      title: 'Wedding Invitation | Zohan & Rose',
-      text: 'You are cordially invited to celebrate the wedding of Zohan & Rose on September 27, 2026!',
+      title: 'Wedding Invitation | Safvan & Saniya',
+      text: 'You are cordially invited to celebrate the wedding of Safvan & Saniya on September 27, 2026!',
       url: window.location.href,
     };
 
@@ -28,11 +28,11 @@ export default function CoupleSection({ coupleRef, onReplayEnvelope }) {
     // Generate .ics calendar download
     const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Zohan and Rose Wedding//EN
+PRODID:-//Safvan and Saniya Wedding//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-SUMMARY:Wedding of Zohan & Rose
-DESCRIPTION:Join us in celebrating the wedding celebration of Zohan & Rose. Two Souls, One Destiny.
+SUMMARY:Wedding of Safvan & Saniya
+DESCRIPTION:Join us in celebrating the wedding celebration of Safvan & Saniya. Two Souls, One Destiny.
 LOCATION:Islamic Center of Melville, 118 Old East Neck Road, Melville, NY 11747
 DTSTART:20260927T210000Z
 DTEND:20260928T030000Z
@@ -44,7 +44,7 @@ END:VCALENDAR`;
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', 'Zohan_and_Rose_Wedding.ics');
+    link.setAttribute('download', 'Safvan_and_Saniya_Wedding.ics');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -69,7 +69,7 @@ END:VCALENDAR`;
 
         {/* Groom & Bride Names */}
         <h2 className="font-great-vibes text-5xl sm:text-6xl text-[#8d622c] drop-shadow-sm leading-tight">
-          Zohan & Rose
+          Safvan & Saniya
         </h2>
 
         <p className="font-cormorant text-lg sm:text-xl italic text-[#786150] mt-1 mb-6">
@@ -124,25 +124,26 @@ END:VCALENDAR`;
         )}
 
         {/* Footer signoff */}
-        <div className="mt-4 mb-8 text-center text-[#ab9788] text-[11px] font-montserrat">
-          <span>Made with love for Zohan & Rose's Wedding</span>
+        <div className="mt-4 mb-2 text-center text-[#ab9788] text-[11px] font-montserrat">
+          <span>Made with love for Safvan & Saniya's Wedding</span>
         </div>
       </div>
 
       {/* FINAL BOTTOM IMAGE: BRIDE & GROOM AT THE VERY LAST WITH ENDFLOWER */}
-      <div className="relative w-full mt-4">
-        {/* Couple Photo */}
+      <div className="relative w-full mt-0">
+        {/* Couple Photo (Commented out)
         <img
           src="/couple.webp"
-          alt="Groom Zohan & Bride Rose"
+          alt="Groom Safvan & Bride Saniya"
           className="w-full h-auto object-cover select-none block"
         />
+        */}
 
-        {/* End Flower Garland Overlay at the bottom of the photo with organic moving animation */}
+        {/* End Flower Garland Overlay at the bottom with organic moving animation */}
         <img
           src="/endflower.webp"
           alt="Floral Arch Decoration"
-          className="absolute -bottom-2 -left-2 -right-2 w-[calc(100%+16px)] max-w-none h-auto object-contain pointer-events-none select-none z-10 drop-shadow-lg animate-end-flower"
+          className="relative -bottom-2 -left-2 -right-2 w-[calc(100%+16px)] max-w-none h-auto object-contain pointer-events-none select-none z-10 drop-shadow-lg animate-end-flower"
         />
       </div>
     </section>

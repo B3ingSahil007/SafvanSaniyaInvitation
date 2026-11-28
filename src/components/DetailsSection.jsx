@@ -12,7 +12,7 @@ export default function DetailsSection({ onOpenRsvp }) {
 
   return (
     <section className="relative w-full max-w-md mx-auto py-10 px-6 bg-[#fbf7ee] text-[#4a3a30] text-center select-none">
-      {/* SECTION HEADER: THE WEDDING VENUE */}
+      {/* SECTION HEADER: THE WEDDING VENUE & ROYAL ORNATE MAP CARD (Commented out)
       <div className="mb-5 text-center">
         <div className="flex items-center justify-center gap-2 mb-1 text-[#a3793e]">
           <span className="text-xs">❧</span>
@@ -29,11 +29,8 @@ export default function DetailsSection({ onOpenRsvp }) {
         </p>
       </div>
 
-      {/* ROYAL ORNATE MAP CARD (Image 5) */}
       <div className="relative mx-auto max-w-sm mb-12">
-        {/* Map Frame Container with Crisp Luxury Golden Rim */}
         <div className="relative rounded-3xl overflow-hidden border-[2.5px] border-[#c8a25c] bg-white shadow-[0_12px_32px_rgba(70,45,25,0.18)] aspect-[4/3] group">
-          {/* Real Google Map Embed */}
           <iframe
             title="Location Map"
             src="https://maps.google.com/maps?q=Islamic+Center+of+Melville,+118+Old+East+Neck+Road,+Melville,+NY+11747&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -42,7 +39,6 @@ export default function DetailsSection({ onOpenRsvp }) {
             allowFullScreen
           />
 
-          {/* Opaque Luxury "Open in Maps" Badge - Completely masks Google's native text */}
           <a
             href="https://www.google.com/maps/search/?api=1&query=Islamic+Center+of+Melville+118+Old+East+Neck+Road+Melville+NY+11747"
             target="_blank"
@@ -54,7 +50,6 @@ export default function DetailsSection({ onOpenRsvp }) {
             <ExternalLink className="w-3 h-3 text-[#b58c54]/70" />
           </a>
 
-          {/* Corner Filigrees on Map */}
           <div className="absolute top-2 right-2 text-[#b58c54]/75 pointer-events-none select-none text-[11px] font-serif">
             ✤
           </div>
@@ -63,7 +58,6 @@ export default function DetailsSection({ onOpenRsvp }) {
           </div>
         </div>
 
-        {/* Bottom Ornate Filigree Flourish - Centered on bottom of the golden border */}
         <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none select-none">
           <svg width="110" height="18" viewBox="0 0 110 18" fill="none" className="drop-shadow-sm">
             <path
@@ -87,7 +81,6 @@ export default function DetailsSection({ onOpenRsvp }) {
           </svg>
         </div>
 
-        {/* Venue Action Buttons & Location Details Below Map */}
         <div className="mt-5 flex items-center justify-center gap-3">
           <button
             onClick={handleCopyAddress}
@@ -118,6 +111,7 @@ export default function DetailsSection({ onOpenRsvp }) {
           </a>
         </div>
       </div>
+      */}
 
       {/* Dress Code & Gift Preference Card with Floral Framing (Image 5) */}
       <div className="relative my-8 w-full max-w-md mx-auto py-8 px-6 sm:px-8">
@@ -137,7 +131,7 @@ export default function DetailsSection({ onOpenRsvp }) {
 
         {/* Card Content */}
         <div className="relative z-10 w-full max-w-sm mx-auto">
-          {/* Dress Code */}
+          {/* Dress Code (Commented out)
           <div className="flex items-center justify-center gap-2 mb-2 text-[#b58c54]">
             <h3 className="font-great-vibes text-4xl sm:text-5xl text-[#9c753e] drop-shadow-sm">
               Dress Code
@@ -149,7 +143,6 @@ export default function DetailsSection({ onOpenRsvp }) {
             <strong className="text-[#591019] font-semibold">maroon</strong> attire for the celebration.
           </p>
 
-          {/* Color Palette Indicators */}
           <div className="mt-4 flex flex-col items-center gap-2.5">
             <div className="flex items-center justify-center gap-3">
               <span className="text-xs sm:text-sm font-montserrat font-medium text-[#8d7564] uppercase tracking-wider">
@@ -181,12 +174,12 @@ export default function DetailsSection({ onOpenRsvp }) {
             </div>
           </div>
 
-          {/* Decorative Divider between Dress Code and Gift Preference */}
           <div className="my-6 flex items-center justify-center gap-2 text-[#c7a46e]">
             <div className="h-[0.5px] w-12 bg-gradient-to-r from-transparent to-[#c7a46e]" />
             <span className="font-great-vibes text-2xl">❧</span>
             <div className="h-[0.5px] w-12 bg-gradient-to-l from-transparent to-[#c7a46e]" />
           </div>
+          */}
 
           {/* Gift Preference */}
           <div>

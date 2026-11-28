@@ -8,17 +8,19 @@ export default function ArchHeroSection({ onScrollDown }) {
     <section className="relative w-full bg-[#fbf7ee] select-none">
       {/* Living Swan Video Container - 9:16 Aspect Ratio */}
       <div className="relative w-full aspect-[9/16] overflow-hidden">
-        {/* Background Swan Video (public/swan.mov) */}
+        {/* Background Swan Video (swan.mp4 with swan.mov fallback) */}
         <video
           ref={videoRef}
-          src="/swan.mov"
           autoPlay
           loop
           muted
           playsInline
           poster="/images/card_arch.jpg"
           className="w-full h-full object-cover"
-        />
+        >
+          <source src="/swan.mp4" type="video/mp4" />
+          <source src="/swan.mov" type="video/quicktime" />
+        </video>
 
         {/* Ambient Warm Golden Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-amber-100/10 via-transparent to-[#fbf7ee]/25 pointer-events-none" />
@@ -38,13 +40,13 @@ export default function ArchHeroSection({ onScrollDown }) {
           {/* Center: Groom & Bride Names */}
           <div className="absolute top-[32%] inset-x-0 flex flex-col items-center">
             <h1 className="font-alex text-6xl sm:text-7xl text-[#7f602b] drop-shadow-[0_2px_4px_rgba(255,255,255,0.9)] tracking-wide leading-none">
-              Zohan
+              Safvan
             </h1>
             <span className="font-great-vibes text-4xl sm:text-5xl text-[#92733c] my-0.5 drop-shadow-[0_1px_3px_rgba(255,255,255,0.8)]">
               &
             </span>
             <h1 className="font-alex text-6xl sm:text-7xl text-[#7f602b] drop-shadow-[0_2px_4px_rgba(255,255,255,0.9)] tracking-wide leading-none">
-              Rose
+              Saniya
             </h1>
           </div>
 

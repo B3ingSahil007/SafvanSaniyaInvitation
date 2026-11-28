@@ -4,9 +4,10 @@ import { MapPin, Navigation, Copy, Check } from 'lucide-react';
 const EVENTS = [
   { time: '5 PM', title: 'Guest Arrival', desc: 'Welcoming beloved family & friends' },
   { time: '6 PM', title: 'Nikkah Ceremony', desc: 'Sacred vows under the grace of Allah' },
-  { time: '7 PM', title: 'Mocktail Hour', desc: 'Artisanal drinks & hors d’oeuvres' },
+  // { time: '7 PM', title: 'Mocktail Hour', desc: 'Artisanal drinks & hors d’oeuvres' },
+  { time: '7 PM', title: 'Greetings', desc: 'Warm welcomes & heartfelt blessings' },
   { time: '8 PM', title: 'Dinner', desc: 'Royal banquet feast & joyous toasts' },
-  { time: '9 PM', title: 'Dance', desc: 'Celebration & festivities under the stars' },
+  // { time: '9 PM', title: 'Dance', desc: 'Celebration & festivities under the stars' },
 ];
 
 export default function ScheduleSection() {
@@ -130,14 +131,13 @@ export default function ScheduleSection() {
         </div>
       </div>
 
-      {/* Decorative Separator */}
+      {/* Location Section & Separator (Commented out)
       <div className="my-14 flex items-center justify-center gap-4 text-[#c7a46e]">
         <div className="h-[0.5px] w-16 bg-gradient-to-r from-transparent to-[#c7a46e]" />
         <span className="font-great-vibes text-3xl">✦</span>
         <div className="h-[0.5px] w-16 bg-gradient-to-l from-transparent to-[#c7a46e]" />
       </div>
 
-      {/* Location Section */}
       <div className="text-center mt-6">
         <div className="flex items-center justify-center gap-2 text-[#b58c54] mb-2">
           <span className="text-lg opacity-75">❧</span>
@@ -160,7 +160,6 @@ export default function ScheduleSection() {
           NY 11747
         </p>
 
-        {/* Architectural Illustration of Islamic Center (masjid.webp) */}
         <div className="mt-6 px-4 max-w-md mx-auto">
           <img
             src="/masjid.webp"
@@ -169,7 +168,6 @@ export default function ScheduleSection() {
           />
         </div>
 
-        {/* Quick Location Action Buttons */}
         <div className="flex items-center justify-center gap-3 mt-6">
           <a
             href="https://www.google.com/maps/search/?api=1&query=Islamic+Center+of+Melville+118+Old+East+Neck+Road+Melville+NY+11747"
@@ -199,6 +197,7 @@ export default function ScheduleSection() {
           </button>
         </div>
       </div>
+      */}
     </section>
   );
 }
